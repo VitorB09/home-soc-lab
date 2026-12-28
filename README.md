@@ -41,8 +41,7 @@ Filled in as each attack is run and its alert is verified. Screenshots go in `sc
 One line per day — what got built, what broke, what's next.
 
 - **2026-12-27 (Day 1):** Kali VM installed and booting in VirtualBox, default password changed, NAT working, host-only lab network created. Lab interface and repo carried to Day 2.
-- **2026-12-28 (Day 2):** Repo created. Next: pin Kali to 192.168.56.30, updates + `clean-install` snapshot, Ubuntu target VM.
-
+- **2026-12-28 (Day 2):** Repo live with README. Kali pinned to 192.168.56.30, updated, and snapshotted (clean-install); the blocker was VirtualBox Adapter 2 set to "Not attached." Ubuntu Server 24.04 target installed with OpenSSH, pinned to 192.168.56.20, updated, and snapshotted. Next: Wazuh VM + DVWA.
 ## What I learned
 
 _(Updated as the lab comes together — tuning notes, false positives, and what I'd do differently.)_
@@ -50,8 +49,9 @@ _(Updated as the lab comes together — tuning notes, false positives, and what 
 ## Next steps
 
 - [x] Kali VM boots, password changed
-- [ ] Kali pinned to 192.168.56.30, updates + snapshot taken
-- [ ] Target VM + DVWA reachable inside the lab only
+- [x] Kali pinned to 192.168.56.30, updates + snapshot taken
+- [x] Target VM installed, pinned to 192.168.56.20, snapshot taken
+- [ ] DVWA reachable inside the lab only
 - [ ] Wazuh installed, agents connected, logs flowing
 - [ ] First port scan + brute force detected and screenshotted
 - [ ] 3–5 detection rules written/tuned
