@@ -1,2 +1,58 @@
-# home-soc-lab
-Home SOC  Lab: Wazuh SIEM, Kali attacker VM, DVWA target - attack/detection practice
+# Home SOC Lab
+
+A mini security operations center built on my own machine: a Wazuh SIEM watching an isolated lab network while I simulate attacks against my own target VM and write detection rules for each one.
+
+**Status:** Week 1 of a 3-week build (Dec 26, 2026 – Jan 15, 2027) — lab setup in progress.
+
+## Goal
+
+Practice the core SOC analyst loop end to end: generate telemetry, detect malicious activity, tune the alert, and document what happened — instead of only studying it in theory.
+
+## Architecture (planned)
+
+| Component | Role | Specs |
+|---|---|---|
+| Host | Windows, 32 GB+ RAM, VirtualBox | — |
+| Kali Linux VM | Attacker machine (lab use only) | 4 GB RAM, 2 vCPU |
+| Target VM (Ubuntu + DVWA in Docker) | Intentionally vulnerable target | 2 GB RAM |
+| Wazuh VM (Ubuntu) | SIEM: manager, indexer, dashboard | 8 GB RAM, 4 vCPU |
+
+All VMs run locally on an isolated lab network. DVWA is bound to localhost / the lab network only and is never exposed to my home LAN or the internet.
+
+## Safety rules
+
+- Attacks only against my own VMs and DVWA — nothing on my home network, nothing online.
+- Default passwords changed on every VM before use.
+- Snapshots before experiments, so a broken lab is a quick restore, not a rebuild.
+
+## Attack → detection map
+
+Filled in as each attack is run and its alert is verified. Screenshots go in `screenshots/`.
+
+| # | Attack (lab only) | Tool | Expected detection | Alert fired? | Screenshot |
+|---|---|---|---|---|---|
+| 1 | Port scan | nmap | Wazuh recon / scan rules | ⬜ | |
+| 2 | SSH brute force | Hydra | Repeated authentication failures | ⬜ | |
+| 3 | SQL injection | DVWA (manual) | Web attack rules | ⬜ | |
+| 4 | Cross-site scripting | DVWA (manual) | Web attack rules | ⬜ | |
+
+## Progress log
+
+One line per day — what got built, what broke, what's next.
+
+- **2026-12-27 (Day 1):** Kali VM installed and booting in VirtualBox, default password changed, NAT working, host-only lab network created. Lab interface and repo carried to Day 2.
+- **2026-12-28 (Day 2):** Repo created. Next: pin Kali to 192.168.56.30, updates + `clean-install` snapshot, Ubuntu target VM.
+
+## What I learned
+
+_(Updated as the lab comes together — tuning notes, false positives, and what I'd do differently.)_
+
+## Next steps
+
+- [x] Kali VM boots, password changed
+- [ ] Kali pinned to 192.168.56.30, updates + snapshot taken
+- [ ] Target VM + DVWA reachable inside the lab only
+- [ ] Wazuh installed, agents connected, logs flowing
+- [ ] First port scan + brute force detected and screenshotted
+- [ ] 3–5 detection rules written/tuned
+- [ ] Architecture diagram + final write-up
