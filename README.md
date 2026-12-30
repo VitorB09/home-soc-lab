@@ -42,6 +42,8 @@ One line per day — what got built, what broke, what's next.
 
 - **2026-12-27 (Day 1):** Kali VM installed and booting in VirtualBox, default password changed, NAT working, host-only lab network created. Lab interface and repo carried to Day 2.
 - **2026-12-28 (Day 2):** Repo live with README. Kali pinned to 192.168.56.30, updated, and snapshotted (clean-install); the blocker was VirtualBox Adapter 2 set to "Not attached." Ubuntu Server 24.04 target installed with OpenSSH, pinned to 192.168.56.20, updated, and snapshotted. Next: Wazuh VM + DVWA.
+- **2026-12-29 (Day 3):** Built the Wazuh VM (Ubuntu Server 24.04, 8 GB RAM, 4 vCPU, 80 GB dynamic disk), pinned it to 192.168.56.10, and installed Wazuh 5.0 all-in-one with the lab IP in the manager certificate (`-as 192.168.56.10`) so agent enrollment tokens can be issued for that address. Dashboard login verified from Kali; Windows browsers are blocked by antivirus TLS/OCSP scanning, so that access path still needs fixing. Snapshots: `pre-wazuh`, `wazuh-installed`. Next: enroll the target agent + DVWA.
+
 ## What I learned
 
 _(Updated as the lab comes together — tuning notes, false positives, and what I'd do differently.)_
@@ -52,7 +54,8 @@ _(Updated as the lab comes together — tuning notes, false positives, and what 
 - [x] Kali pinned to 192.168.56.30, updates + snapshot taken
 - [x] Target VM installed, pinned to 192.168.56.20, snapshot taken
 - [ ] DVWA reachable inside the lab only
-- [ ] Wazuh installed, agents connected, logs flowing
+- [x] Wazuh installed, dashboard login verified
+- [ ] Agents connected, logs flowing
 - [ ] First port scan + brute force detected and screenshotted
 - [ ] 3–5 detection rules written/tuned
 - [ ] Architecture diagram + final write-up
